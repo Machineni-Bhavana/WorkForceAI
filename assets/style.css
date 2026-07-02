@@ -1,0 +1,565 @@
+/* ===========================================================
+   WorkForceAI — Enterprise Workforce Intelligence
+   Design System v2
+=========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+    --bg:            #0B0E13;
+    --bg-glow:        radial-gradient(1200px 600px at 12% -10%, rgba(198,161,91,0.10), transparent 60%),
+                       radial-gradient(900px 500px at 100% 0%, rgba(92,136,176,0.08), transparent 55%);
+    --surface:        #12161E;
+    --surface-2:      #171C26;
+    --surface-3:      #1C2230;
+    --border:         rgba(255,255,255,0.09);
+    --border-strong:  rgba(255,255,255,0.18);
+
+    --text:           #EDEEF2;
+    --text-secondary: #9CA3B5;
+    --text-tertiary:  #626A7D;
+
+    --accent:         #C6A15B;
+    --accent-strong:  #E2BE7C;
+    --accent-soft:    rgba(198,161,91,0.14);
+    --accent-ink:     #1C1608;
+
+    --blue:           #6C93B8;
+    --blue-soft:      rgba(108,147,184,0.14);
+
+    --danger:         #E5626A;
+    --danger-soft:    rgba(229,98,106,0.14);
+    --warning:        #E3A94A;
+    --warning-soft:   rgba(227,169,74,0.14);
+    --success:        #49B389;
+    --success-soft:   rgba(73,179,137,0.14);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 12px 28px -14px rgba(0,0,0,.55);
+}
+
+/* ===========================================================
+Base
+=========================================================== */
+
+html, body, [class*="css"]{
+    font-family:'Inter',-apple-system,sans-serif;
+}
+
+.stApp{
+    background-color: var(--bg);
+    background-image: var(--bg-glow);
+    color: var(--text);
+}
+
+#MainMenu{ visibility:hidden; }
+footer{ visibility:hidden; }
+header[data-testid="stHeader"]{ background:transparent; }
+
+::selection{ background:var(--accent-soft); color:var(--text); }
+
+h1,h2,h3,h4,h5,h6{ color:var(--text); font-family:'Inter',sans-serif; letter-spacing:-0.01em; }
+p, li, span, label{ color:var(--text-secondary); }
+a{ color:var(--accent); }
+
+/* ===========================================================
+Scrollbar
+=========================================================== */
+
+::-webkit-scrollbar{ width:9px; height:9px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{ background:var(--surface-3); border-radius:8px; border:2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover{ background:var(--border-strong); }
+
+/* ===========================================================
+Sidebar
+=========================================================== */
+
+[data-testid="stSidebar"]{
+    background:var(--surface);
+    border-right:1px solid var(--border);
+}
+
+[data-testid="stSidebar"] *{ color:var(--text); }
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] li{ color:var(--text-secondary); }
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+}
+
+[data-testid="stSidebar"] hr{ border-color:var(--border); margin:14px 0; }
+
+/* Auto-generated multipage nav */
+[data-testid="stSidebarNav"]{
+    padding-top:8px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:12px;
+    padding-bottom:14px;
+}
+
+[data-testid="stSidebarNav"] a{
+    border-radius:var(--radius-sm);
+    padding:8px 12px;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:14px;
+    color:var(--text-secondary) !important;
+    transition:.15s ease;
+}
+
+[data-testid="stSidebarNav"] a:hover{
+    background:var(--surface-2);
+    color:var(--text) !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"]{
+    background:var(--accent-soft);
+    color:var(--accent-strong) !important;
+    border-left:2px solid var(--accent);
+}
+
+/* ===========================================================
+Eyebrow / Labels (signature detail)
+=========================================================== */
+
+.eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:16px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+}
+
+/* ===========================================================
+Titles
+=========================================================== */
+
+.main-title{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-size:54px;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    line-height:1.08;
+    text-align:center;
+    color:var(--text);
+    margin-bottom:14px;
+}
+
+.sub-title{
+    text-align:center;
+    font-size:17px;
+    font-weight:400;
+    color:var(--text-secondary);
+    max-width:640px;
+    margin:0 auto 8px auto;
+    line-height:1.6;
+}
+
+/* ===========================================================
+Status Pills (signature component)
+=========================================================== */
+
+.pill-row{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:22px 0 6px 0; }
+
+.pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.05em;
+    padding:7px 14px;
+    border-radius:100px;
+    border:1px solid var(--border-strong);
+    background:var(--surface-2);
+    color:var(--text-secondary);
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+
+.pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
+.pill.success .dot{ background:var(--success); }
+.pill.warning .dot{ background:var(--warning); }
+.pill.danger  .dot{ background:var(--danger); }
+.pill.info    .dot{ background:var(--blue); }
+
+/* ===========================================================
+Cards
+=========================================================== */
+
+.card{
+    background:var(--surface);
+    padding:28px 28px 24px 28px;
+    border-radius:var(--radius-lg);
+    border:1px solid var(--border);
+    border-top:2px solid var(--accent);
+    box-shadow:var(--shadow-card);
+    margin-bottom:20px;
+    transition:.25s ease;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    border-color:var(--border-strong);
+    box-shadow:0 1px 2px rgba(0,0,0,.4), 0 20px 36px -16px rgba(198,161,91,.18);
+}
+
+.card h2{
+    font-family:'Inter', sans-serif;
+    font-size:19px;
+    font-weight:700;
+    color:var(--text);
+    margin-top:0;
+    margin-bottom:10px;
+}
+
+.card p, .card li{ color:var(--text-secondary); font-size:14.5px; line-height:1.65; }
+
+/* ===========================================================
+KPI / Metric Cards
+=========================================================== */
+
+.kpi-card, .metric-card{
+    background:var(--surface-2);
+    padding:22px 22px 18px 22px;
+    border-radius:var(--radius-md);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    box-shadow:0 8px 20px -12px rgba(0,0,0,.5);
+    transition:.2s ease;
+}
+
+.kpi-card:hover, .metric-card:hover{
+    transform:translateY(-3px);
+    border-left-color:var(--accent-strong);
+}
+
+.kpi-card h4, .metric-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-tertiary);
+    margin:0 0 10px 0;
+}
+
+.kpi-card h1, .kpi-card h2, .metric-value{
+    font-family:'Inter', sans-serif;
+    font-variant-numeric:tabular-nums;
+    font-weight:800;
+    font-size:32px;
+    color:var(--text);
+    margin:0;
+    letter-spacing:-0.01em;
+}
+
+/* ===========================================================
+Native st.metric
+=========================================================== */
+
+[data-testid="stMetric"]{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:var(--radius-md);
+    padding:18px 20px;
+    box-shadow:0 8px 20px -12px rgba(0,0,0,.5);
+    transition:.2s ease;
+}
+
+[data-testid="stMetric"]:hover{ transform:translateY(-2px); }
+
+[data-testid="stMetricLabel"]{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-tertiary) !important;
+}
+
+[data-testid="stMetricValue"]{
+    font-family:'Inter', sans-serif;
+    font-variant-numeric:tabular-nums;
+    font-weight:800;
+    color:var(--text) !important;
+}
+
+/* ===========================================================
+Buttons
+=========================================================== */
+
+.stButton>button, .stDownloadButton>button, .stFormSubmitButton>button{
+    width:100%;
+    background:var(--accent);
+    color:var(--accent-ink);
+    border:none;
+    border-radius:var(--radius-sm);
+    padding:12px 18px;
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    transition:.18s ease;
+    box-shadow:0 6px 16px -6px rgba(198,161,91,.35);
+}
+
+.stButton>button:hover, .stDownloadButton>button:hover, .stFormSubmitButton>button:hover{
+    background:var(--accent-strong);
+    transform:translateY(-1px);
+    box-shadow:0 10px 22px -8px rgba(198,161,91,.5);
+}
+
+.stButton>button:active{ transform:translateY(0); }
+
+/* Secondary buttons (kind=secondary) */
+button[kind="secondary"]{
+    background:var(--surface-2) !important;
+    color:var(--text) !important;
+    border:1px solid var(--border-strong) !important;
+    box-shadow:none !important;
+}
+
+/* ===========================================================
+Inputs
+=========================================================== */
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stTextArea textarea{
+    background:var(--surface-2) !important;
+    color:var(--text) !important;
+    border:1px solid var(--border) !important;
+    border-radius:var(--radius-sm) !important;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus{
+    border-color:var(--accent) !important;
+    box-shadow:0 0 0 3px var(--accent-soft) !important;
+}
+
+.stSelectbox div[data-baseweb="select"] > div{
+    background:var(--surface-2) !important;
+    border:1px solid var(--border) !important;
+    border-radius:var(--radius-sm) !important;
+    color:var(--text) !important;
+}
+
+label, .stSelectbox label, .stSlider label, .stRadio label{
+    font-family:'Inter', sans-serif;
+    font-weight:500 !important;
+    font-size:13.5px !important;
+    color:var(--text-secondary) !important;
+}
+
+.stSlider{ padding-top:12px; }
+
+/* ===========================================================
+Radio / Checkbox
+=========================================================== */
+
+.stRadio [role="radiogroup"] label,
+.stCheckbox label{ color:var(--text-secondary) !important; }
+
+/* ===========================================================
+Tables / DataFrames
+=========================================================== */
+
+[data-testid="stDataFrame"], [data-testid="stTable"]{
+    background:var(--surface-2);
+    border-radius:var(--radius-md);
+    border:1px solid var(--border);
+    padding:6px;
+}
+
+/* ===========================================================
+Tabs
+=========================================================== */
+
+.stTabs [data-baseweb="tab-list"]{
+    gap:4px;
+    border-bottom:1px solid var(--border);
+}
+
+.stTabs [role="tab"]{
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    padding:10px 18px;
+    color:var(--text-secondary);
+    background:transparent;
+    border-radius:var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.stTabs [aria-selected="true"]{
+    background:var(--accent-soft);
+    color:var(--accent-strong) !important;
+    border-bottom:2px solid var(--accent);
+}
+
+/* ===========================================================
+Expanders
+=========================================================== */
+
+.streamlit-expanderHeader, [data-testid="stExpander"] summary{
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    font-weight:600;
+    color:var(--text) !important;
+}
+
+[data-testid="stExpander"]{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+}
+
+/* ===========================================================
+Alerts (st.success / info / warning / error)
+=========================================================== */
+
+[data-testid="stAlert"]{
+    border-radius:var(--radius-md);
+    border:1px solid var(--border);
+    padding:14px 16px;
+}
+
+[data-testid="stAlertContainer"]{ background:var(--surface-2) !important; border-radius:var(--radius-md); }
+
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]){
+    background:var(--success-soft) !important;
+    border-left:3px solid var(--success);
+}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]){
+    background:var(--warning-soft) !important;
+    border-left:3px solid var(--warning);
+}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]){
+    background:var(--danger-soft) !important;
+    border-left:3px solid var(--danger);
+}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]){
+    background:var(--blue-soft) !important;
+    border-left:3px solid var(--blue);
+}
+
+[data-testid="stAlertContentSuccess"], [data-testid="stAlertContentInfo"],
+[data-testid="stAlertContentWarning"], [data-testid="stAlertContentError"]{
+    background:transparent !important;
+}
+
+[data-testid="stAlert"] p, [data-testid="stAlert"] li{ color:var(--text) !important; font-weight:500; }
+[data-testid="stAlert"] svg{ display:none; }
+
+/* ===========================================================
+Progress Bar
+=========================================================== */
+
+.stProgress > div > div > div{
+    background:var(--surface-3);
+    border-radius:6px;
+}
+
+.stProgress > div > div > div > div{
+    background:linear-gradient(90deg, var(--accent), var(--accent-strong));
+    border-radius:6px;
+}
+
+/* ===========================================================
+Info tiles (st.info used as tech-stack blocks in app.py)
+=========================================================== */
+
+[data-testid="stVerticalBlock"] [data-testid="stAlert"] h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--text-tertiary) !important;
+}
+
+/* ===========================================================
+Divider
+=========================================================== */
+
+hr{ border-color:var(--border) !important; margin:32px 0 !important; }
+
+/* ===========================================================
+Boxed status classes (available for use across pages)
+=========================================================== */
+
+.recommend{
+    background:var(--blue-soft);
+    padding:16px 18px;
+    border-left:3px solid var(--blue);
+    border-radius:var(--radius-sm);
+    margin-bottom:14px;
+    color:var(--text);
+}
+
+.success-card, .success-box{ background:var(--success-soft); border-left:3px solid var(--success); padding:16px 18px; border-radius:var(--radius-sm); color:var(--text); }
+.warning-card, .warning-box{ background:var(--warning-soft); border-left:3px solid var(--warning); padding:16px 18px; border-radius:var(--radius-sm); color:var(--text); }
+.danger-card,  .danger-box { background:var(--danger-soft);  border-left:3px solid var(--danger);  padding:16px 18px; border-radius:var(--radius-sm); color:var(--text); }
+.info-card{ background:var(--surface-2); border:1px solid var(--border); padding:18px; border-radius:var(--radius-md); margin-bottom:16px; color:var(--text); }
+
+/* ===========================================================
+Footer
+=========================================================== */
+
+.footer{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--text-tertiary);
+    margin-top:48px;
+    padding-top:24px;
+    border-top:1px solid var(--border);
+}
+
+/* ===========================================================
+Motion
+=========================================================== */
+
+@keyframes fadeIn{
+    0%{ opacity:0; transform:translateY(14px); }
+    100%{ opacity:1; transform:translateY(0px); }
+}
+
+.card, .kpi-card, [data-testid="stMetric"]{ animation:fadeIn .5s ease both; }
+
+@media (prefers-reduced-motion: reduce){
+    .card, .kpi-card, [data-testid="stMetric"]{ animation:none; }
+}
+
+/* ===========================================================
+Responsive
+=========================================================== */
+
+@media (max-width: 768px){
+    .main-title{ font-size:36px; }
+    .sub-title{ font-size:15px; }
+}

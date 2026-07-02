@@ -1,0 +1,38 @@
+[theme]
+base = "dark"
+primaryColor = "#C6A15B"
+backgroundColor = "#0B0E13"
+secondaryBackgroundColor = "#171C26"
+textColor = "#EDEEF2"
+font = "sans serif"
+chartCategoricalColors = [
+    "#C6A15B",
+    "#6C93B8",
+    "#49B389",
+    "#E3A94A",
+    "#8C7FB8",
+    "#E5626A",
+    "#5FB8C9",
+    "#B8955F",
+    "#94A3B8",
+    "#D4C29A",
+]
+chartSequentialColors = [
+    "#171C26",
+    "#232A3A",
+    "#33405A",
+    "#4A5A7A",
+    "#6C93B8",
+    "#8FA9C4",
+    "#B6A26F",
+    "#C6A15B",
+    "#D8B978",
+    "#E2BE7C",
+]
+
+[client]
+showErrorDetails = true
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
